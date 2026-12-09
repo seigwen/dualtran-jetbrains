@@ -4,6 +4,9 @@
   <vendor>seigwen</vendor>
 
   <description><![CDATA[
+    Open source (MPL-2.0): https://github.com/seigwen/dualtran-jetbrains
+    Audit the code, build it yourself, or point it at any OpenAI-compatible endpoint — no account, no telemetry, no vendor lock-in.
+
     Translate the selected text without leaving the editor. Google Translate works with no key;
     any OpenAI-compatible endpoint works with your own key (BYOK), including a local Ollama.
   ]]></description>

@@ -8,6 +8,9 @@ lands on the clipboard, because that is almost always what you do with it next.
 - **AI** — any OpenAI-compatible endpoint with your own key (OpenAI, DeepSeek, OpenRouter, a local
   Ollama at `http://127.0.0.1:11434/v1`)
 
+**Open source (MPL-2.0)** — audit it, build it, or point the AI engine at any OpenAI-compatible
+endpoint: https://github.com/seigwen/dualtran-jetbrains
+
 Runs on the IntelliJ Platform 2023.3+ (IDEA, PyCharm, WebStorm, GoLand, CLion, Rider, RustRover…).
 
 ## Build
