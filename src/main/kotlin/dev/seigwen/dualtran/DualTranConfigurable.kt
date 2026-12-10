@@ -1,11 +1,13 @@
 package dev.seigwen.dualtran
 
+import com.intellij.ide.BrowserUtil
 import com.intellij.openapi.options.Configurable
 import com.intellij.ui.components.JBPasswordField
 import com.intellij.ui.components.JBTextField
 import com.intellij.util.ui.FormBuilder
 import java.awt.Component
 import javax.swing.DefaultListCellRenderer
+import javax.swing.JButton
 import javax.swing.JComboBox
 import javax.swing.JComponent
 import javax.swing.JList
@@ -117,11 +119,28 @@ class DualTranConfigurable : Configurable {
                 .addLabeledComponent(DualTranMessages.text("apiKey", "API key") + ":", apiKey)
                 .addLabeledComponent(DualTranMessages.text("model", "Model") + ":", model)
                 .addLabeledComponent(DualTranMessages.text("reasoning", "Reasoning effort") + ":", reasoning)
+                // FEEDBACK SPEC 1.0.0: one labelled entry, two channels, opened only
+                // when the user presses a button.
+                .addComponent(feedbackPanel())
                 .addComponentFillVertically(JPanel(), 0)
                 .panel
         }
         reset()
         return panel!!
+    }
+
+    /** The feedback row: a pre-filled GitHub issue plus the no-account mailto fallback. */
+    private fun feedbackPanel(): JComponent {
+        val issue = JButton(DualTranMessages.text("btnFeedback", "Report a problem"))
+        issue.addActionListener { BrowserUtil.browse(DualTranFeedback.issueUrl()) }
+        val email = JButton(DualTranFeedback.EMAIL)
+        email.addActionListener { BrowserUtil.browse(DualTranFeedback.mailtoUrl()) }
+        val hint = javax.swing.JLabel(DualTranMessages.text("feedbackIntro", ""))
+        val row = JPanel(java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 0))
+        row.add(hint)
+        row.add(issue)
+        row.add(email)
+        return row
     }
 
     override fun isModified(): Boolean {
